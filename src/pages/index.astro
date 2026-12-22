@@ -19,7 +19,46 @@ import medias from '../data.json';
 >
   <div data-gallery-container class="container">
 
-    <!-- ✅ GLTFの読み込み -->
+  <!-- graphic -->
+  <section class="graphic">
+    <div class="graphic__inner">
+      <h2 class="graphic__title">
+        graphic title
+      </h2>
+      <p class="graphic__subtitle">エフェクトを追加して、オリジナルのWebサイトを作成しよう。</p>
+      
+      <div class="panel">
+        <div class="panel__item">
+          <a class="panel__link" href="">
+            <span class="panel__holder">
+              <span
+                class="panel__media"
+                data-webgl="plane-sphere"
+                data-tex-1="/movie/turtle.mp4"
+                data-mouse="highlight"
+                data-scroll-trigger="progress,playVideo"
+              ></span>
+            </span>
+            
+            <span class="panel__content" data-scroll-trigger="fade">
+              <span class="panel__meta">
+                <span class="panel__date">2022.12.14</span>
+                <span class="panel__cat">ATTRIBUTE</span>
+              </span>
+              <span class="panel__title">Vertex Shader</span>
+            </span>
+          </a>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- graphic -->
+
+    <!-- 
+      ✅ GLTFの読み込み 
+      ✅ 現状では、要素のサイズに併せて3Dモデルがロードされていない。
+    -->
     <!-- <div
       class="particles-gltf"
       data-webgl="particles-gltf"
@@ -27,37 +66,13 @@ import medias from '../data.json';
       
       data-tex-1="/img/slider/slider_1.jpg"
     ></div> -->
-    <div
+    <!-- <div
       class="particles-gltf"
       data-webgl="particles-gltf"
       data-model-1="/models/models.glb"
     
       data-tex-1="/img/slider/slider_1.jpg"
-    ></div>
-
-    <!-- Meshのテスト表示テスト -->
-    <!-- <div 
-      class="vision__fallback"
-      data-webgl="gray-pic"
-      data-tex-1="/img/slider/slider_1.jpg"
     ></div> -->
-
-    <!-- <div 
-      class="plane-test"
-      data-webgl="plane"
-    ></div> -->
-
-    <!-- <div style="height: 100svh; background-color='red'"></div> -->
-
-    <!-- data-scroll-trigger="progress" -->
-
-    <!--
-      ✅ image RGB Split / Distortion On Scroll 
-    
-      data-text-animation-in-duration="0.5"
-      data-text-animation-out-duration="0.4"
-      data-text-animation-in-delay="0.4"
-    -->
 
     <div class="rgb-image-container">
       <div class="rbg-image-container__block">
@@ -108,7 +123,7 @@ import medias from '../data.json';
 
 
 
-      <div class="rbg-image-container__block">
+      <!-- <div class="rbg-image-container__block">
         <a class="rgb-image-wrapper" href="/2">
           <img
             class="rbg-image"
@@ -128,11 +143,11 @@ import medias from '../data.json';
           data-text-animation-out-duration="1.5"
           data-text-animation-in-delay="0.4"
         >
-          <!-- {medias[1].name} -->
+          
           Northern <br />Expeditions <br />1970–1978
         </h3>
 
-      </div>
+      </div> -->
     </div>
 
 
@@ -260,71 +275,7 @@ import medias from '../data.json';
     </div>
   </div>
 
-  <!-- graphic -->
-  <section class="graphic">
-    <div class="graphic__inner">
-      <h2 class="graphic__title">
-        graphic title
-      </h2>
-      <p class="graphic__subtitle">エフェクトを追加して、オリジナルのWebサイトを作成しよう。</p>
-      
-      <div class="panel">
-        <div class="panel__item">
-          <a class="panel__link" href="">
-            <span class="panel__holder">
-              <span
-                class="panel__media"
-                data-webgl="plane-sphere"
-                data-tex-1="/movie/turtle.mp4"
-                data-mouse="highlight"
-                data-scroll-trigger="progress,playVideo"
-              ></span>
-            </span>
-            <span class="panel__content" data-scroll-trigger="fade">
-              <span class="panel__meta">
-                <span class="panel__date">2022.12.14</span>
-                <span class="panel__cat">ATTRIBUTE</span>
-              </span>
-              <span class="panel__title">Vertex Shader</span>
-            </span>
-          </a>
-        </div>
-
-        <div class="panel__item">
-          <a class="panel__link" href="">
-            <span class="panel__holder">
-              <!-- <img
-                class="panel__media"
-                data-webgl="plane-sphere"
-                data-tex-1="/img/graphic/panel_2.jpg"
-                data-mouse="highlight"
-                data-scroll-trigger="progress"
-              /> -->
-            </span>
-            <span class="panel__content" data-scroll-trigger="fade">
-              <span class="panel__meta">
-                <span class="panel__date">2022.12.14</span>
-                <span class="panel__cat">UNIFORM</span>
-              </span>
-              <span class="panel__title">Fragment Shader</span>
-            </span>
-          </a>
-        </div>
-
-      <div class="graphic__more">
-        <a class="more-link" href="https://not-equal.dev" target="_blank">
-          <span class="more-link__text">MORE</span>
-          <span class="more-link__circle" data-mouse="stuck"> </span>
-          <span class="more-link__arrow">
-            <span class="more-link__arrow-body">
-              <img src="/img/arrow.svg" alt="">
-            </span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-  <!-- graphic -->
+  
 
 
   <section class="related">

@@ -47,6 +47,7 @@ export default class extends Ob{
     // ほうせん...面に対して垂直な直線
     plane.setAttribute("sphereNormal", sphere.getAttribute("normal"));
     // console.log(plane);
+
     return plane;
   }
 
@@ -73,7 +74,7 @@ export default class extends Ob{
     return fragmentShader;
   }
 
-  render(tick){ // world.jsのrender()で実行される
+  render(tick){
     // console.log(tick)
     super.render(tick);
     
