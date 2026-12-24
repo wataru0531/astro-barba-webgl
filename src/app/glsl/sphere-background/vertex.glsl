@@ -3,6 +3,9 @@
 
 #pragma glslify: snoise = require(glsl-noise/simplex/3d);
 
+#pragma glslify: noise2 = require(glsl-noise/simplex/2d);
+// #pragma glslify: noise3 = require(glsl-noise/simplex/3d);
+
 attribute vec3 sphere;
 attribute vec3 sphereNormal;
 
@@ -23,29 +26,34 @@ void main() {
 	vUv = uv;
 	float time = uTick * uFreq;
 
-	// 中央からの距離を取り、0 〜 0.7の値の範囲を算出
+	// distance ... 中央からの距離を取り、0 〜 0.7の値の範囲を算出
 	// → 各頂点で遅延を持たせる
+  //   planeの中央ほど、小さい値のdelayとなる(中央は0)。
   // → delay ... 0 〜 約0.5
+  // ※ あくまでもいまはplaneのuvを扱っている。
 	float delay = distance(uv, vec2(.5, .5)) * uDelay;
 
 	// uProgressは0〜1で、delayを引くことでprogressが0にならない状態が生まれる
 	// → 球体から平面に完全に移行しない頂点が生まれる
 	// → 1. + uDelay で、1を下回らない値を作る
   // float progress = uProgress;
-	float progress = uProgress * ( 1. + uDelay ) - delay;
+  // float progress = uProgress - uDelay; // ⭐️ 端の頂点まで1とならない。
+  // float progress = uProgress * (1. + uDelay); // 0 〜 1.7
+	float progress = uProgress * (1. + uDelay) - delay;
 
 	progress = clamp(progress, 0., 1.); // 0 〜　1の範囲内に収める
 	vProgress = progress;
 
 	vec3 s = sphere * uSphereScale; // sphereの頂点
 
-	// ノイズを掛け合わせていく
+	// 法線にノイズを掛け合わせていく
   float noise = snoise(vec3(sphereNormal.x * uNoiseFreq, sphereNormal.y * uNoiseFreq, (sphereNormal.z - time) * uNoiseFreq));
 
-	// 
+	// 法線にノイズを掛け合わせた値。→ fragmentで使う。
+  // vSphereNormal = sphereNormal;
 	vSphereNormal = sphereNormal * (1. + noise * uNoiseLevel);
 	
-	s += s * noise * uNoiseLevel;
+	s += s * noise * uNoiseLevel; // sphereの頂点を動かす
 
 	vec3 p = position;
 
