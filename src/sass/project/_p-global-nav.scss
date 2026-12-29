@@ -1,6 +1,20 @@
 
 @use "../global/" as *;
 
+.p-navigation {
+  margin-top: rem(20);
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.p-navigation__list {
+  padding-top: rem(10);
+  padding-bottom: rem(10);
+  padding-left: rem(10);
+  padding-right: rem(10);
+}
+
 .p-global-nav {
   padding-left: rem(20);
   padding-right: rem(20);

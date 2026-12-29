@@ -17,23 +17,30 @@ uniform float uReversal;
 
 
 void main() {
-  vec2 uv = coverUv(vUv, uResolution);
-  vec4 tex = texture(tex1, vUv); // 
+  vec2 coveredUv = coverUv(vUv, uResolution);
+  vec4 tex = texture(tex1, coveredUv);
+  // vec4 tex = texture(tex1, vUv); // 
   vec4 gray = grayscale(tex); // テクスチャをグレーに
   vec4 planeColor = mix(gray, tex, uHover); // ホバー時に本来の色に
   
-  // 法線に数値をかけあわせる
+  // 法線に数値をかけあわせる ... 時間とともにむきが変わるベクトル
+  // x ... -0.3 〜 0.3
+  // y ... -0.3 〜 0.3
+  // z ... 1。全てZ方向
+  // vec3 ray = vec3(0., 0., 1.);
   vec3 ray = vec3(cos(uTick * 0.01) * .3, sin(uTick * .01) * .3 , 1.);
 
   // rayとvSphereNormalを掛け合わせる(内積ととる)
-  // dot()...内積。
-  // fresnel...ray.x * vSphereNormal.x + ray.y * vSphereNormal.y + ray.z * vSphereNormal.z
+  // dot()...内積。ここでは3次元の内積の値。
+  //         同じ方向 → 大きな値。直角 → 0。反対方向 → マイナス
+  // ray ... 時間とともに向きが変わるベクトル
+  // vSphereNormal ... 球体表面の各頂点が向いている方向
+  // 大体、-0.6 〜 0.6
   float fresnel = dot(ray, vSphereNormal) * .5;
 
-  // 
+  // sphereの色を決める。
+  // uReversalで色を反転
   vec3 sphereRGB = mix(vec3(fresnel), 1. - vec3(fresnel), uReversal);
-
-  // 球の時の色
   vec4 sphereColor = vec4(sphereRGB, .7);
 
   vec4 color = mix(sphereColor, planeColor, vProgress);

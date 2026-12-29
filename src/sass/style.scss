@@ -145,87 +145,11 @@
 // }
 
 .p-header {
-  padding: 1rem var(--page-padding);
-  color: var(--color-white);
-
-  display: grid;
-  z-index: 1000;
-  grid-row-gap: 1rem;
-  grid-column-gap: 2rem;
-  pointer-events: none;
-  justify-items: start;
-  grid-template-columns: auto auto auto 1fr;
-  grid-template-areas:
-    "title title title title"
-    "back archive github ..."
-    "tags tags tags tags"
-    "sponsor sponsor sponsor sponsor"
-  ;
   position: fixed;
   top: 0;
   left: 0;
   mix-blend-mode: difference;
 
-  #cdawrap {
-    justify-self: start;
-    grid-area: sponsor;
-  }
-
-  a,
-  button {
-    pointer-events: auto;
-  }
-
-  .p-header__title {
-    grid-area: title;
-    font-size: inherit;
-    margin: 0;
-    font-weight: bold;
-  }
-
-  .p-header__back {
-    grid-area: back;
-    justify-self: start;
-  }
-
-  .p-header__archive {
-    grid-area: archive;
-    justify-self: start;
-  }
-
-  .p-header__github {
-    grid-area: github;
-  }
-
-  .p-header__tags {
-    grid-area: tags;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  @media screen and (min-width: 53em) {
-    grid-template-columns: auto auto auto auto 1fr;
-    grid-template-rows: auto auto;
-    align-content: space-between;
-    grid-template-areas:
-      "title back github archive demos"
-      "tags tags tags sponsor sponsor";
-
-    .p-header__tags {
-      align-self: end;
-    }
-
-    .p-header__title {
-      padding-right: 2rem;
-    }
-
-    #cdawrap {
-      justify-self: end;
-      text-align: right;
-      max-width: 300px;
-    }
-  }
 }
 
 .p-footer {
@@ -237,16 +161,6 @@
   z-index: 10;
 }
 
-
-h1 {
-  font-size: clamp(2rem, 5vw, 5rem);
-  font-weight: 400;
-  text-transform: uppercase;
-  line-height: 100%;
-  align-self: end;
-  padding-bottom: 1.5rem;
-  padding-left: 1rem;
-}
 
 .container {
   display: flex;
@@ -622,4 +536,13 @@ h1 {
   top: 0;
   left: 0;
   z-index: -1;
+}
+
+/////////////////////////////////
+/// fresnel
+/////////////////////////////////
+
+.fresnel__original{
+  width: 100svh;
+  height: 100svh;
 }

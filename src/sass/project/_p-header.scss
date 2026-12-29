@@ -11,12 +11,13 @@
 }
 
 .p-header__inner {
+  color: #ffffff;
 
-  @include mq("tab") {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  // @include mq("tab") {
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
+  // }
 }
 
 .p-header__global-nav {

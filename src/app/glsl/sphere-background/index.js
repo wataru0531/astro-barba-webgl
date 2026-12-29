@@ -49,7 +49,8 @@ export default class extends Ob{
 
     // planeにsphereの頂点を足していく
     plane.setAttribute('sphere', sphere.getAttribute('position'));
-    // ほうせん...面に対して垂直な直線
+    // 法線...面に対して垂直な直線
+    // console.log(sphere.getAttribute('normal'));
     plane.setAttribute("sphereNormal", sphere.getAttribute("normal"));
     // console.log(plane);
 

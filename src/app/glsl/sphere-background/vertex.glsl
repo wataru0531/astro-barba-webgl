@@ -37,23 +37,26 @@ void main() {
 	// → 球体から平面に完全に移行しない頂点が生まれる
 	// → 1. + uDelay で、1を下回らない値を作る
   // float progress = uProgress;
-  // float progress = uProgress - uDelay; // ⭐️ 端の頂点まで1とならない。
-  // float progress = uProgress * (1. + uDelay); // 0 〜 1.7
+  // float progress = uProgress - uDelay; // uDelay ... 0.7。端の頂点まで1とならない。
+  // float progress = uProgress * (1. + uDelay); // 1.7 - (0 〜 0.5)
 	float progress = uProgress * (1. + uDelay) - delay;
 
 	progress = clamp(progress, 0., 1.); // 0 〜　1の範囲内に収める
 	vProgress = progress;
 
-	vec3 s = sphere * uSphereScale; // sphereの頂点
+	vec3 s = sphere * uSphereScale; // 2.0。sphereの頂点
 
 	// 法線にノイズを掛け合わせていく
   float noise = snoise(vec3(sphereNormal.x * uNoiseFreq, sphereNormal.y * uNoiseFreq, (sphereNormal.z - time) * uNoiseFreq));
 
 	// 法線にノイズを掛け合わせた値。→ fragmentで使う。
-  // vSphereNormal = sphereNormal;
+  // sphereNormal ... 3次元ベクトル。x,y,zで1つのベクトルを作り、長さが１
+  // noise ... -1 〜 1
+  // noise * uNoiseLevel = -0.2 〜 2.0
+  // 0.8 〜 1.2を法線にかけた値となる。
 	vSphereNormal = sphereNormal * (1. + noise * uNoiseLevel);
 	
-	s += s * noise * uNoiseLevel; // sphereの頂点を動かす
+	// s += s * noise * uNoiseLevel; // sphereの頂点を動かす
 
 	vec3 p = position;
 
