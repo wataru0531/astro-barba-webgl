@@ -33,9 +33,9 @@ export default async function({
   // _world.addRaycastingTarget(fallbackElement);
 
   // ✅ fresnel → レイキャスターのターゲットに
-  const fresnelOriginal = INode.qs('.fresnel__original');
+  // const fresnelOriginal = INode.qs('.fresnel__original');
   // console.log(fresnelOriginal);
-  world.addRaycastingTarget(fresnelOriginal);
+  // world.addRaycastingTarget(fresnelOriginal);
 
 
   // ✅ Mediaの初期化

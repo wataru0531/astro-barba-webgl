@@ -12,9 +12,13 @@ uniform sampler2D tex1;
 uniform float uHover;
 uniform vec4 uResolution;
 uniform float uReversal;
+uniform float uFresnelExponent;
 
 #pragma glslify: coverUv = require(../shader-util/coverUv) // object-fit
 #pragma glslify: grayscale = require(../shader-util/grayscale) // テクスチャをグレーに
+
+#pragma glslify: noise2 = require(glsl-noise/simplex/2d);
+#pragma glslify: noise3 = require(glsl-noise/simplex/3d);
 
 
 void main() {
@@ -25,40 +29,27 @@ void main() {
   vec4 planeColor = mix(gray, tex, uHover); // ホバー時に本来の色に
 
   // fragmentに線形補間でわたってきても正規化されていないものもあるので、ここでも正規化
-  vec3 N = normalize(vSphereNormal); // 法線。normalizedで正規化(ベクトルの長さを1に)
+  vec3 N = normalize(vSphereNormal); // 法線。
   vec3 V = normalize(vViewDirection); // 球からカメラへの方向ベクトル
 
   // 内積
+  // 法線とカメラの向きがあっている頂点ほど1に近くなる
   // NもVも正規化されているので、内積は-1 〜 1の範囲になる。
   // maxでマイナスを丸めて、0 〜 1の範囲で扱う
   float NdotV = max(dot(N, V), 0.0); 
 
   // 内積を反転させて、乗倍
   // 端がより白くなり、内側が黒くなる。指数関数的に数値がおおきくなるため。
-  float fresnel = pow(1.0 - NdotV, 2.0); 
+  // float fresnel = pow(1.0 - NdotV, uFresnelExponent);
+  float fresnel = pow(NdotV, uFresnelExponent); // 0.1乗
+
+  // ノイズをプラス
+  // float noise = noise3(vec3(vUv * 100.0 - uTick*0.01, uTick * 0.001));
+  // fresnel += noise * 0.2;
 
   vec3 sphereRGB = vec3(fresnel);
 
 
-  // 法線に数値をかけあわせる ... 時間とともにむきが変わるベクトル
-  // x ... -0.3 〜 0.3
-  // y ... -0.3 〜 0.3
-  // z ... 1。全てZ方向
-  // vec3 ray = vec3(0., 0., 1.);
-  // vec3 ray = vec3(cos(uTick * 0.01) * .3, sin(uTick * .01) * .3 , 1.);
-
-  // rayとvSphereNormalを掛け合わせる(内積をとる)
-  // dot()...内積。ここでは3次元の内積の値。
-  //         同じ方向 → 大きな値。直角 → 0。反対方向 → マイナス
-  // ray ... 時間とともに向きが変わるベクトル
-  // vSphereNormal ... 球体表面の各頂点が向いている方向
-  // 大体、-0.6 〜 0.6
-  // float fresnel = dot(ray, vSphereNormal) * .5;
-
-  // sphereの色を決める。
-  // uReversalで色を反転
-  // vec3 sphereRGB = mix(vec3(fresnel), 1. - vec3(fresnel), uReversal);
-  // vec4 sphereColor = vec4(sphereRGB, .7);
 
   // vec4 color = mix(sphereColor, planeColor, vProgress);
   

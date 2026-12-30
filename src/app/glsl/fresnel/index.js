@@ -30,6 +30,7 @@ export default class extends Ob{
     uniforms.uNoiseLevel = { value: .2 }; // 
     uniforms.uNoiseFreq = { value: 1 };
     uniforms.uReversal = { value: 1 }; // 反転
+    uniforms.uFresnelExponent = { value: 0.1 }; // pow()の第2引数に指定
     // console.log(uniforms)
 
     return uniforms;
@@ -117,8 +118,9 @@ export default class extends Ob{
     _folder.add(this.uniforms.uNoiseLevel, "value", 0, 1, 0.01).name("uNoiseLevel").listen();
     _folder.add(this.uniforms.uFreq, "value", 0, 0.1, 0.001).name("uFreq").listen();
     _folder.add(this.uniforms.uDelay, "value", 0, 1, 0.01).name("uDelay").listen();
+    _folder.add(this.uniforms.uFresnelExponent, "value", 0.1, 5, 0.01).name('fresnelExponent').listen();
     _folder.add(this.uniforms.uProgress, "value", 0, 1, 0.1).name("progress").listen();
-  
+
     const datObj = { next: !!this.uniforms.uProgress.value };
   
     _folder

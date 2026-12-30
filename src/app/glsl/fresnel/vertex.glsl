@@ -57,7 +57,7 @@ void main() {
   // sphereNormal ... この時はまだ単純に球体自身の座標空間での法線の方向を示しているだけ。
   // → normalMatrixを使うことで、ワールド座標 → カメラ座標と座標変換されるので、法線も座標空間に合わせて
   //   変換させる必要があり、それが可能となる。
-  //   ※ modelViewMatrixを使わない理由 → 拡大/縮小時に崩れてしまう可能性があるため。
+  // →　viewPositionも視点座標にしていて、同じレベルにするため。
   vSphereNormal = normalize(normalMatrix * sphereNormal);
 	
 	// s += s * noise * uNoiseLevel; // sphereの頂点を動かす
@@ -69,7 +69,7 @@ void main() {
   // modelViewMatrix ... 視点座標からその頂点までの方向ベクトルを取得できる
   vec3 viewPosition = (modelViewMatrix * vec4(pos, 1.0)).xyz;
 
-  // normalize ... ベクトルのな側を1にする。
+  // normalize ... ベクトルの長さを1にする。
   vViewDirection = normalize(-viewPosition); // sphereから見た方向ベクトルが欲しいのでマイナス。
 
 	gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.);
